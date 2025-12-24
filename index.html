@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For My Best Friend ❤️</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #ffdde1, #ee9ca7);
+            margin: 0;
+            padding: 0;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: fadeIn 2s ease;
+        }
+
+        h1 {
+            text-align: center;
+            color: #e75480;
+            animation: slideDown 1.5s ease;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.7;
+            text-align: center;
+            animation: fadeIn 3s ease;
+        }
+
+        .photos {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .photos img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.4s;
+        }
+
+        .photos img:hover {
+            transform: scale(1.1);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 16px;
+            color: #777;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            font-size: 20px;
+            animation: floatUp 6s infinite;
+            color: red;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-800px); opacity: 0; }
+        }
+
+        /* Popup */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            animation: fadeIn 1s ease;
+        }
+
+        .popup-content h2 {
+            color: #e75480;
+        }
+
+        .popup-content button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            background: #e75480;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .popup-content button:hover {
+            background: #d6456f;
+        }
+    </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- 💝 Popup Surprise -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h2>Hey You ❤️</h2>
+        <p>
+            This is a small surprise for you  
+            to remind you how important you are to me 🌸
+        </p>
+        <button onclick="closePopup()">Open Surprise</button>
+    </div>
+</div>
+
+<div class="container">
+    <h1>To My Best Friend ❤️</h1>
+
+    <p>
+        From the past 3 years, you have been more than just a best friend to me.
+        You have been my support system, my happiness, my comfort, and my safe place.
+    </p>
+
+    <p>
+        Thank you for standing by me in every phase of life —
+        the good days, the bad days, and the days when I didn’t even believe in myself.
+    </p>
+
+    <p>
+        I am truly grateful to have you in my life.
+        You are important to me, you are special to me, and you always will be.
+    </p>
+
+    <p>
+        Thank you for being YOU.
+        This is just a small reminder of how much you mean to me 💕
+    </p>
+
+    <div class="photos">
+        <img src="us 7.jpeg">
+        <img src="us 5.jpeg">
+        <img src="us 6.jpeg">
+    </div>
+
+    <div class="footer">
+        Made with ❤️ just for you
+    </div>
+</div>
+
+<!-- Floating Hearts -->
+<script>
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+
+    setInterval(createHeart, 400);
+
+    function closePopup() {
+        document.getElementById("popup").style.display = "none";
+        document.getElementById("bgMusic").play();
+    }
+</script>
+
+</body>
+</html>
